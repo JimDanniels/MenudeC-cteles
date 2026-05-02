@@ -1,0 +1,24 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title>Menú de Cócteles</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div class="ion-text-center ion-margin-bottom">
+    <h2>¿Qué deseas tomar hoy?</h2>
+    <p>Selecciona una categoría</p>
+  </div>
+
+  <ion-list>
+    <ion-item button *ngFor="let cat of categorias" (click)="verCocteles(cat.strCategory)">
+      <ion-icon name="wine" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <h2>{{ cat.strCategory }}</h2>
+      </ion-label>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

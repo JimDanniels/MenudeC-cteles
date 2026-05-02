@@ -1,0 +1,56 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/categorias"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cócteles: {{ nombreCategoria }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div *ngIf="cargando" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Preparando la barra...</p>
+  </div>
+
+  <ion-list *ngIf="!cargando">
+    <ion-item *ngFor="let c of cocteles">
+      <ion-avatar slot="start">
+        <img [src]="c.strDrinkThumb" alt="Foto del cóctel" />
+      </ion-avatar>
+
+      <ion-label>
+        <h2>{{ c.strDrink | uppercase }}</h2>
+      </ion-label>
+
+      <ion-button fill="clear" slot="end" (click)="abrirModal(c.strDrink)">
+        <ion-icon name="heart" color="danger" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-modal [isOpen]="modalAbierta" (didDismiss)="cerrarModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="light">
+          <ion-title>Guardar en...</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarModal()">Cancelar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <p>Selecciona una lista para guardar <strong>{{ coctelSeleccionado }}</strong>:</p>
+
+        <ion-list>
+          <ion-item button *ngFor="let lista of listasFavoritos" (click)="guardarFavorito(lista)">
+            <ion-icon name="bookmark-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>{{ lista }}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>
